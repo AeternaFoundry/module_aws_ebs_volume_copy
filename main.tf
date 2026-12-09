@@ -8,5 +8,14 @@ resource "aws_ebs_volume_copy" "ebs_volume_copies" {
   tags             = each.value.tags
   throughput       = each.value.throughput
   volume_type      = each.value.volume_type
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
